@@ -26,6 +26,25 @@ footer{text-align:center;padding:28px;color:#777;letter-spacing:.2em;text-transf
 #dl{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:11px 24px;border-radius:999px;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 #count{position:absolute;top:24px;left:20px;color:#fff;font-size:13px;letter-spacing:.15em}
 .empty{max-width:640px;margin:60px auto;text-align:center;color:#555;line-height:1.6;padding:0 18px}
+
+/* Hover y click */
+.btn,.lb button,#dl{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease}
+.btn:focus-visible,.lb button:focus-visible,#dl:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
+.grid figure{transition:transform .25s ease}
+@media(hover:hover){
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.35);background:#f2f2f2}
+.lb button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.4);background:rgba(255,255,255,.28)}
+#dl:hover{transform:translate(-50%,-2px);box-shadow:0 12px 26px rgba(0,0,0,.4);background:#f2f2f2}
+}
+.btn:active,.lb button:active{transform:translateY(0) scale(.97);box-shadow:0 4px 12px rgba(0,0,0,.3);transition-duration:.08s}
+#dl:active{transform:translate(-50%,0) scale(.97);transition-duration:.08s}
+.grid figure:active{transform:scale(.99);transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){
+.btn,.lb button,#dl,.grid figure,.grid img{transition:none}
+.btn:hover,.lb button:hover,.btn:active,.lb button:active,.grid figure:active{transform:none}
+#dl:hover,#dl:active{transform:translateX(-50%)}
+.grid figure:hover img{transform:none}
+}
 </style></head><body>
 <header class="cover" id="cover">
 <img class="brandlogo" src="logo-blanco.svg" alt="Logo de Antonio Díaz Fotógrafo" width="72" height="53">

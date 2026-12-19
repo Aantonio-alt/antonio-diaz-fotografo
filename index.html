@@ -35,6 +35,29 @@ footer{text-align:center;padding:40px 20px 100px;color:#5b6b65} a{color:#2f7d6b}
 .topnav a.talk{border:1.5px solid rgba(255,255,255,.9);border-radius:999px;padding:10px 20px;background:rgba(0,0,0,.08);backdrop-filter:blur(4px)}
 .topnav a.talk:hover{background:rgba(255,255,255,.16);text-decoration:none}
 @media(max-width:760px){.topnav{top:20px;right:16px;gap:13px;font-size:10px;letter-spacing:.1em}.topnav a.talk{padding:7px 12px}.brandbar span{display:none}.brandbar img{width:40px}}
+
+/* Hover y click */
+.btn,.fixed,.topnav a{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.topnav a:not(.talk){position:relative;padding-bottom:5px}
+.topnav a:not(.talk)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#9fe3d2;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.topnav a:not(.talk):hover::after,.topnav a:not(.talk):focus-visible::after{transform:scaleX(1)}
+.topnav a:hover{text-decoration:none}
+.btn:focus-visible,.fixed:focus-visible,.topnav a:focus-visible,footer a:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
+footer a{transition:color .25s ease}
+footer a:hover{color:#1f5d4f;text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,32,27,.28);background:#256a5a}
+.btn.alt:hover{background:#eef5ef;color:#17483d}
+.hero .btn.alt:hover{background:rgba(255,255,255,.24);color:#fff}
+.fixed:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(16,32,27,.35);background:#1fb857}
+.topnav a.talk:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28);background:rgba(255,255,255,.22)}
+}
+.btn:active,.fixed:active,.topnav a.talk:active{transform:translateY(0) scale(.97);box-shadow:0 4px 12px rgba(16,32,27,.22);transition-duration:.08s}
+.topnav a:not(.talk):active{opacity:.75}
+@media(prefers-reduced-motion:reduce){
+.btn,.fixed,.topnav a,.topnav a:not(.talk)::after,footer a{transition:none}
+.btn:hover,.fixed:hover,.topnav a.talk:hover,.btn:active,.fixed:active,.topnav a.talk:active{transform:none}
+}
 </style></head><body>
 <header class="hero"><img src="fotos/xv-estacion-rosa.svg" alt="XV años en la estación de Catorce, con el tren y la Willys" fetchpriority="high"><div class="brandbar"><img src="logo-blanco.svg" alt="Logo de Antonio Díaz Fotógrafo" width="58" height="42"><span>Antonio Díaz Fotógrafo</span></div><nav class="topnav" aria-label="Principal"><a href="#mi-mirada">Mi mirada</a><a href="portafolio.html">Portafolio</a><a href="#servicios">Paquetes</a><a class="talk" href="https://wa.me/524774152949?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20sesi%C3%B3n" target="_blank" rel="noopener">Hablemos</a></nav><div class="hero-content"><p class="sub">Estación Catorce · San Luis Potosí</p><h1>Antonio Díaz<br>Fotógrafo</h1><p class="lead">Sesiones y eventos en Estación Catorce, con fotos que se quedan para siempre.</p><a class="btn" href="https://wa.me/524774152949?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20sesi%C3%B3n" target="_blank" rel="noopener">Apartar por WhatsApp</a><a class="btn alt" href="portafolio.html">Ver portafolio</a></div><span class="scroll">Desliza ↓</span></header>
 <main>

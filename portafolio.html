@@ -37,6 +37,30 @@ footer a{color:#2f7d6b}
 .lb .close{position:absolute;top:18px;right:18px}
 .lb .nav{display:flex;gap:12px;margin-top:14px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.item .cap{padding:10px 12px;font-size:14px}}
+
+/* Hover y click */
+.btn,.filters button,.item,.lb button,.fixed{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.item img{transition:transform .35s ease}
+.btn:focus-visible,.fixed:focus-visible,footer a:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
+footer a{transition:color .25s ease}
+footer a:hover{color:#1f5d4f;text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(16,32,27,.28);background:#256a5a}
+.btn.alt:hover{background:#eef5ef;color:#17483d}
+.filters button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,32,27,.18);border-color:#2f7d6b;color:#17483d}
+.filters button.active:hover{background:#256a5a;color:#fff}
+.item:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(16,32,27,.22)}
+.item:hover img{transform:scale(1.03)}
+.lb button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35);background:#eef5ef}
+.fixed:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(16,32,27,.35);background:#1fb857}
+}
+.btn:active,.filters button:active,.lb button:active,.fixed:active{transform:translateY(0) scale(.97);box-shadow:0 4px 12px rgba(16,32,27,.22);transition-duration:.08s}
+.item:active{transform:scale(.99);transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){
+.btn,.filters button,.item,.item img,.lb button,.fixed,footer a{transition:none}
+.btn:hover,.filters button:hover,.item:hover,.lb button:hover,.fixed:hover,.btn:active,.filters button:active,.item:active,.lb button:active,.fixed:active{transform:none}
+.item:hover img{transform:none}
+}
 </style></head><body>
 <header>
 <img class="brandlogo" src="logo.svg" alt="Logo de Antonio Díaz Fotógrafo" width="72" height="53">
