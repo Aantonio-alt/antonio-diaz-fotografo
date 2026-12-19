@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galería · Antonio Díaz Fotógrafo</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#111;background:#fff}
+.cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:#222 center/cover no-repeat;padding:24px;position:relative}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55))}
+.cover>*{position:relative;z-index:1}
+.brand{letter-spacing:.35em;text-transform:uppercase;font-size:12px;opacity:.9}
+h1{font-weight:300;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(28px,6vw,54px);margin:14px 0 6px}
+.fecha{letter-spacing:.2em;text-transform:uppercase;font-size:13px;opacity:.9}
+.btn{margin-top:28px;background:#fff;color:#111;border:0;padding:14px 34px;border-radius:999px;letter-spacing:.18em;text-transform:uppercase;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:1200px;margin:auto;padding:36px 14px 70px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.grid figure{margin:0;cursor:pointer;overflow:hidden;background:#eee}
+.grid img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .35s}
+.grid figure:hover img{transform:scale(1.03)}
+footer{text-align:center;padding:28px;color:#777;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
+.lb.open{display:flex}.lb img{max-width:96vw;max-height:86vh;object-fit:contain}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:24px;cursor:pointer}
+#close{top:16px;right:16px}#prev{left:12px}#next{right:12px}
+#dl{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:11px 24px;border-radius:999px;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+#count{position:absolute;top:24px;left:20px;color:#fff;font-size:13px;letter-spacing:.15em}
+.empty{max-width:640px;margin:60px auto;text-align:center;color:#555;line-height:1.6;padding:0 18px}
+</style></head><body>
+<header class="cover" id="cover">
+<div class="brand">Antonio Díaz Fotógrafo</div>
+<h1 id="cliente">Galería</h1>
+<div class="fecha" id="fecha"></div>
+<a class="btn" href="#fotos">Ver galería</a>
+</header>
+<main id="fotos"><div class="grid" id="grid"></div><p class="empty" id="msg" hidden></p></main>
+<footer>© Antonio Díaz Fotógrafo · Estación Catorce, S.L.P.</footer>
+<div class="lb" id="lb" role="dialog" aria-label="Foto grande">
+<span id="count"></span><button id="close" aria-label="Cerrar">×</button>
+<button id="prev" aria-label="Anterior">‹</button><img id="big" alt="Foto de la galería"><button id="next" aria-label="Siguiente">›</button>
+<a id="dl" href="#" download>Descargar foto</a>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const ejemplo={cliente:"Ejemplo de entrega",fecha:"Sesión de muestra",portada:"fotos/xv-estacion-rosa.svg",
+fotos:["fotos/xv-estacion-rosa.svg","fotos/xv-misa-rosa.svg","fotos/infantil-vaquera.svg","fotos/navidena.svg","fotos/pareja-arco-floral.svg","fotos/conceptual-lechuza-1.svg","fotos/xv-iglesia-verde-2.svg","fotos/navidena-nina-rojo.svg"]};
+let fotos=[],i=0;
+const grid=document.getElementById('grid'),lb=document.getElementById('lb'),big=document.getElementById('big');
+function render(d){
+ document.title=(d.cliente||'Galería')+' · Antonio Díaz Fotógrafo';
+ document.getElementById('cliente').textContent=d.cliente||'Galería';
+ document.getElementById('fecha').textContent=d.fecha||'';
+ const portada=d.portada||(d.fotos&&d.fotos[0]);
+ if(portada)document.getElementById('cover').style.backgroundImage=`url("${portada}")`;
+ fotos=(d.fotos||[]).map(f=>typeof f==='string'?f:f.src).filter(Boolean);
+ grid.innerHTML=fotos.map((src,n)=>`<figure data-n="${n}"><img src="${src}" alt="Foto ${n+1}" loading="${n<6?'eager':'lazy'}"></figure>`).join('');
+ grid.querySelectorAll('figure').forEach(f=>f.onclick=()=>open(+f.dataset.n));
+ if(!fotos.length){const m=document.getElementById('msg');m.hidden=false;m.textContent='Esta galería todavía no tiene fotos.';}
+}
+function open(n){i=n;show();lb.classList.add('open');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+function show(){big.src=fotos[i];document.getElementById('count').textContent=(i+1)+' / '+fotos.length;
+ const dl=document.getElementById('dl');dl.href=fotos[i];dl.download='foto-'+(i+1)+'.svg';}
+document.getElementById('close').onclick=close;
+document.getElementById('prev').onclick=e=>{e.stopPropagation();i=(i-1+fotos.length)%fotos.length;show()};
+document.getElementById('next').onclick=e=>{e.stopPropagation();i=(i+1)%fotos.length;show()};
+lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+ if(e.key==='Escape')close();if(e.key==='ArrowLeft')document.getElementById('prev').click();
+ if(e.key==='ArrowRight')document.getElementById('next').click();});
+(async()=>{
+ if(q.get('fotos')){render({cliente:q.get('cliente'),fecha:q.get('fecha'),portada:q.get('portada'),
+   fotos:q.get('fotos').split(',').map(s=>s.trim()).filter(Boolean)});return;}
+ const entrega=(q.get('entrega')||'ejemplo').replace(/[^a-zA-Z0-9-_]/g,'');
+ try{const r=await fetch(`entregas/${entrega}/galeria.json`);if(!r.ok)throw 0;render(await r.json());}
+ catch(e){render(q.get('cliente')?{cliente:q.get('cliente'),fecha:q.get('fecha'),fotos:[]}:ejemplo);}
+})();
+</script></body></html>
