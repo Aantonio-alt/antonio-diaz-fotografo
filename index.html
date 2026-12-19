@@ -7,13 +7,21 @@ h1{font-size:clamp(36px,7vw,72px);margin:0;line-height:1.05} .sub{letter-spacing
 main{max-width:1080px;margin:auto;padding:24px}section{margin:56px 0}h2{font-size:32px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 30px #0001}
-.ph{height:170px;border-radius:14px;background:linear-gradient(135deg,#bfe0d5,#f2d8a7);display:flex;align-items:center;justify-content:center;font-size:42px}
+.ph{height:170px;overflow:hidden}.ph img,figure img{width:100%;height:100%;object-fit:cover;display:block}figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0001}figure img{aspect-ratio:4/5}figure.wide img{aspect-ratio:16/10}figcaption{padding:14px 18px;font-family:system-ui}figcaption b{display:block}.heroimg{max-width:1080px;margin:28px auto 0;border-radius:22px;overflow:hidden}.heroimg img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.old-ph{border-radius:14px;background:linear-gradient(135deg,#bfe0d5,#f2d8a7);display:flex;align-items:center;justify-content:center;font-size:42px}
 .fixed{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:15px 22px;border-radius:999px;text-decoration:none;font-family:system-ui;font-weight:800;box-shadow:0 10px 30px #0003}
 footer{text-align:center;padding:40px 20px 100px;color:#5b6b65} a{color:#2f7d6b}
 </style></head><body>
 <header><p class="sub">Estación Catorce · San Luis Potosí</p><h1>Antonio Díaz<br>Fotógrafo</h1><p>Sesiones y eventos con fotos que se quedan para siempre.</p>
-<a class="btn" href="https://wa.me/524774152949?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20sesi%C3%B3n">Apartar por WhatsApp</a><a class="btn alt" href="#servicios">Ver servicios</a></header>
+<a class="btn" href="https://wa.me/524774152949?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20una%20sesi%C3%B3n">Apartar por WhatsApp</a><a class="btn alt" href="#servicios">Ver servicios</a><div class="heroimg"><img src="fotos/xv-estacion-rosa.svg" alt="XV años en la estación de Catorce, con el tren y la Willys" fetchpriority="high"></div></header>
 <main>
+<section id="portafolio"><h2>Portafolio</h2><div class="grid">
+<figure><img src="fotos/xv-iglesia-verde-2.svg" alt="XV años en iglesia, vestido verde y corona" loading="lazy"><figcaption><b>XV años</b>Iglesia</figcaption></figure>
+<figure><img src="fotos/xv-misa-rosa.svg" alt="XV años en misa, vestido rosa" loading="lazy"><figcaption><b>XV años</b>Misa</figcaption></figure>
+<figure class="wide"><img src="fotos/xv-estacion-rosa.svg" alt="XV años en la estación de Catorce" loading="lazy"><figcaption><b>XV años</b>Exterior · Estación Catorce</figcaption></figure>
+<figure><img src="fotos/infantil-vaquera.svg" alt="Sesión infantil vaquera en exterior" loading="lazy"><figcaption><b>Sesión infantil</b>Exterior</figcaption></figure>
+<figure><img src="fotos/navidena.svg" alt="Sesión navideña familiar con set" loading="lazy"><figcaption><b>Navideña</b>Set de temporada</figcaption></figure>
+<figure><img src="fotos/xv-iglesia-verde-1.svg" alt="XV años de espaldas en la iglesia, vestido verde" loading="lazy"><figcaption><b>XV años</b>Ceremonia</figcaption></figure>
+</div></section>
 <section id="servicios"><h2>Servicios</h2><div class="grid">
 <div class="card"><div class="ph">📷</div><h3>Sesiones</h3><p>Retrato, pareja y familia, en interior o exterior, con dirección de poses.</p></div>
 <div class="card"><div class="ph">🕊️</div><h3>Bautizos</h3><p>Cobertura de la misa y el evento, galería en línea e impresiones.</p></div>
