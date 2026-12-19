@@ -1,0 +1,143 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio — Antonio Díaz Fotógrafo</title>
+<meta name="description" content="Portafolio completo de Antonio Díaz Fotógrafo: XV años, sesiones, infantil, navideña, conceptual y pareja en Estación Catorce, San Luis Potosí.">
+<link rel="preload" as="image" href="fotos/xv-estacion-rosa.svg">
+<link rel="preload" as="image" href="fotos/xv-iglesia-verde-2.svg">
+<link rel="preload" as="image" href="fotos/xv-misa-rosa.svg">
+<link rel="preload" as="image" href="fotos/infantil-vaquera.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:#21312c;background:#f4f7f2;line-height:1.6}
+header{padding:56px 24px 36px;text-align:center;background:linear-gradient(160deg,#eef5ef,#fff)}
+h1{font-size:clamp(36px,7vw,64px);margin:0;line-height:1.05}
+.sub{letter-spacing:.18em;text-transform:uppercase;color:#2f7d6b;font-family:system-ui}
+.btn{display:inline-block;background:#2f7d6b;color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-family:system-ui;font-weight:700;margin:8px}
+.btn.alt{background:#fff;color:#21312c;border:1px solid #cfe0d8}
+main{max-width:1080px;margin:auto;padding:24px 24px 110px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0 28px;font-family:system-ui}
+.filters button{border:1px solid #cfe0d8;background:#fff;color:#21312c;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer}
+.filters button.active{background:#2f7d6b;color:#fff;border-color:#2f7d6b}
+.filters button:focus-visible,.item:focus-visible,.lb button:focus-visible{outline:3px solid #f2a65a;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.item{margin:0;background:#fff;border:0;padding:0;text-align:left;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0001;cursor:pointer;font:inherit;color:inherit}
+.item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.item.wide img{aspect-ratio:16/10}
+.item .cap{padding:14px 18px;font-family:system-ui;display:block}
+.item .cap b{display:block}
+.item[hidden]{display:none}
+.count{text-align:center;font-family:system-ui;color:#5b6b65}
+.fixed{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:15px 22px;border-radius:999px;text-decoration:none;font-family:system-ui;font-weight:800;box-shadow:0 10px 30px #0003;z-index:20}
+footer{text-align:center;padding:20px 20px 40px;color:#5b6b65}
+footer a{color:#2f7d6b}
+.lb{position:fixed;inset:0;background:rgba(10,18,15,.94);display:none;z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:min(1100px,100%);max-height:78vh;object-fit:contain;border-radius:14px}
+.lb .cap{color:#fff;font-family:system-ui;text-align:center;margin-top:14px}
+.lb button{background:#fff;border:0;border-radius:999px;padding:12px 18px;font-family:system-ui;font-weight:800;cursor:pointer}
+.lb .close{position:absolute;top:18px;right:18px}
+.lb .nav{display:flex;gap:12px;margin-top:14px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.item .cap{padding:10px 12px;font-size:14px}}
+</style></head><body>
+<header>
+<p class="sub">Antonio Díaz Fotógrafo · Estación Catorce</p>
+<h1>Portafolio</h1>
+<p>XV años, sesiones, infantil, navideña, conceptual y pareja.<br>Toca una foto para verla grande.</p>
+<a class="btn alt" href="index.html">← Volver a inicio</a>
+<a class="btn" href="https://wa.me/524774152949?text=Hola%2C%20vi%20tu%20portafolio%20y%20quiero%20informaci%C3%B3n">Apartar por WhatsApp</a>
+</header>
+<main>
+<nav class="filters" aria-label="Filtrar portafolio por categoría">
+<button type="button" class="active" data-filter="todas">Todas</button>
+<button type="button" data-filter="xv">XV años</button>
+<button type="button" data-filter="sesiones">Sesiones</button>
+<button type="button" data-filter="infantil">Infantil</button>
+<button type="button" data-filter="navidena">Navideña</button>
+<button type="button" data-filter="conceptual">Conceptual</button>
+<button type="button" data-filter="pareja">Pareja</button>
+</nav>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid">
+<button type="button" class="item wide" data-cat="xv" data-title="XV años · Exterior en la estación de Catorce"><img src="fotos/xv-estacion-rosa.svg" alt="XV años en la estación de Catorce, con el tren y la Willys" fetchpriority="high"><span class="cap"><b>XV años</b>Exterior · Estación Catorce</span></button>
+<button type="button" class="item" data-cat="xv" data-title="XV años · Iglesia, vestido verde"><img src="fotos/xv-iglesia-verde-2.svg" alt="XV años en iglesia, vestido verde y corona" loading="eager"><span class="cap"><b>XV años</b>Iglesia</span></button>
+<button type="button" class="item" data-cat="xv" data-title="XV años · Misa, vestido rosa"><img src="fotos/xv-misa-rosa.svg" alt="XV años en misa, vestido rosa" loading="eager"><span class="cap"><b>XV años</b>Misa</span></button>
+<button type="button" class="item" data-cat="xv" data-title="XV años · Ceremonia en iglesia"><img src="fotos/xv-iglesia-verde-1.svg" alt="XV años de espaldas en la iglesia, vestido verde" loading="lazy"><span class="cap"><b>XV años</b>Ceremonia</span></button>
+<button type="button" class="item" data-cat="sesiones infantil" data-title="Sesión infantil vaquera · Exterior"><img src="fotos/infantil-vaquera.svg" alt="Sesión infantil vaquera en exterior" loading="eager"><span class="cap"><b>Sesión infantil</b>Vaquera · Exterior</span></button>
+<button type="button" class="item" data-cat="navidena" data-title="Sesión navideña familiar · Set de temporada"><img src="fotos/navidena.svg" alt="Sesión navideña familiar con set" loading="lazy"><span class="cap"><b>Navideña</b>Familiar · Set de temporada</span></button>
+<button type="button" class="item" data-cat="navidena infantil sesiones" data-title="Sesión navideña infantil · Vestido rojo"><img src="fotos/navidena-nina-rojo.svg" alt="Sesión navideña infantil con vestido rojo y set de temporada" loading="lazy"><span class="cap"><b>Navideña</b>Infantil · Set de temporada</span></button>
+<button type="button" class="item" data-cat="sesiones conceptual" data-title="Sesión conceptual · Lechuza en las vías"><img src="fotos/conceptual-lechuza-1.svg" alt="Sesión conceptual con máscara de lechuza en las vías del tren" loading="lazy"><span class="cap"><b>Conceptual</b>Sesiones creativas · Vías</span></button>
+<button type="button" class="item" data-cat="sesiones conceptual" data-title="Sesión conceptual · Lechuza junto a señal de alto"><img src="fotos/conceptual-lechuza-2.svg" alt="Sesión conceptual con máscara de lechuza junto a señal de alto en las vías" loading="lazy"><span class="cap"><b>Conceptual</b>Sesiones creativas · Exterior</span></button>
+<button type="button" class="item wide" data-cat="sesiones pareja" data-title="Sesión de pareja · Arco floral"><img src="fotos/pareja-arco-floral.svg" alt="Sesión de pareja bajo arco floral en jardín" loading="lazy"><span class="cap"><b>Pareja / maternidad</b>Exterior</span></button>
+</div>
+</main>
+<footer><p><a href="index.html">Inicio</a> · <a href="https://www.facebook.com/antoniodiazfoto">Facebook</a> · <a href="https://www.instagram.com/antoniodiazfotografo/">Instagram</a> · <a href="https://antoniodiazfotografo.pixieset.com/">Pixieset</a></p><p>Antonio Díaz Fotógrafo · 5 de Mayo #2, Estación Catorce, S.L.P.</p></footer>
+<a class="fixed" href="https://wa.me/524774152949?text=Hola%2C%20vi%20tu%20portafolio%20y%20quiero%20informaci%C3%B3n">WhatsApp</a>
+
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto en grande">
+<button type="button" class="close" id="lbClose" aria-label="Cerrar">✕ Cerrar</button>
+<img id="lbImg" src="" alt="">
+<div class="cap" id="lbCap"></div>
+<div class="nav"><button type="button" id="lbPrev">← Anterior</button><button type="button" id="lbNext">Siguiente →</button></div>
+</div>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.item'));
+  var buttons=[].slice.call(document.querySelectorAll('.filters button'));
+  var count=document.getElementById('count');
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  var visible=items.slice(),current=0,lastFocus=null;
+
+  // Precarga suave del resto de la galería para que el lightbox abra sin espera.
+  window.addEventListener('load',function(){
+    items.forEach(function(it){var i=new Image();i.src=it.querySelector('img').src;});
+  });
+
+  function updateCount(){
+    count.textContent=visible.length+(visible.length===1?' foto':' fotos');
+  }
+  function filter(cat){
+    visible=items.filter(function(it){
+      var show=cat==='todas'||it.dataset.cat.split(' ').indexOf(cat)>-1;
+      it.hidden=!show;
+      return show;
+    });
+    buttons.forEach(function(b){b.classList.toggle('active',b.dataset.filter===cat);});
+    updateCount();
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){filter(b.dataset.filter);});
+  });
+
+  function show(idx){
+    if(!visible.length)return;
+    current=(idx+visible.length)%visible.length;
+    var img=visible[current].querySelector('img');
+    lbImg.src=img.src;lbImg.alt=img.alt;
+    lbCap.textContent=visible[current].dataset.title+' · '+(current+1)+' de '+visible.length;
+  }
+  function open(item){
+    lastFocus=document.activeElement;
+    show(visible.indexOf(item));
+    lb.classList.add('open');
+    document.body.style.overflow='hidden';
+    document.getElementById('lbClose').focus();
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.body.style.overflow='';
+    if(lastFocus)lastFocus.focus();
+  }
+  items.forEach(function(it){it.addEventListener('click',function(){open(it);});});
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',function(){show(current-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){show(current+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowLeft')show(current-1);
+    if(e.key==='ArrowRight')show(current+1);
+  });
+
+  filter('todas');
+})();
+</script>
+</body></html>
