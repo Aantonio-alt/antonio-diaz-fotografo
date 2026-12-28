@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aantonio-alt.github.io/antonio-diaz-fotografo/sitemap.xml
