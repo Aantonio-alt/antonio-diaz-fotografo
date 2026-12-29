@@ -22,6 +22,7 @@ main{max-width:1080px;margin:auto;padding:24px 24px 110px}
 .item{margin:0;background:#fff;border:0;padding:0;text-align:left;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #0001;cursor:pointer;font:inherit;color:inherit}
 .item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .item.wide img{aspect-ratio:16/10}
+.item.boda img{aspect-ratio:3/2;object-fit:contain;background:#fff}
 .item .cap{padding:14px 18px;font-family:system-ui;display:block}
 .item .cap b{display:block}
 .item[hidden]{display:none}
@@ -66,13 +67,14 @@ footer a:hover{color:#1f5d4f;text-decoration:underline;text-underline-offset:4px
 <img class="brandlogo" src="logo.svg" alt="Logo de Antonio Díaz Fotógrafo" width="72" height="53">
 <p class="sub">Antonio Díaz Fotógrafo · Estación Catorce</p>
 <h1>Portafolio</h1>
-<p>XV años, bautizos, sesiones, infantil, navideña, conceptual y pareja.<br>Toca una foto para verla grande.</p>
+<p>Bodas, XV años, bautizos, sesiones, infantil, navideña, conceptual y pareja.<br>Toca una foto para verla grande.</p>
 <a class="btn alt" href="index.html">← Volver a inicio</a>
 <a class="btn" href="https://wa.me/524774152949?text=Hola%2C%20vi%20tu%20portafolio%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">Apartar por WhatsApp</a>
 </header>
 <main>
 <nav class="filters" aria-label="Filtrar portafolio por categoría">
 <button type="button" class="active" data-filter="todas">Todas</button>
+<button type="button" data-filter="bodas">Bodas</button>
 <button type="button" data-filter="xv">XV años</button>
 <button type="button" data-filter="bautizos">Bautizos</button>
 <button type="button" data-filter="sesiones">Sesiones</button>
@@ -83,6 +85,11 @@ footer a:hover{color:#1f5d4f;text-decoration:underline;text-underline-offset:4px
 </nav>
 <p class="count" id="count" aria-live="polite"></p>
 <div class="grid" id="grid">
+<button type="button" class="item wide boda" data-cat="bodas pareja" data-title="Boda civil · Yamileth &amp; Angel, el beso"><img src="fotos/boda-yamileth-angel-beso.svg" alt="Yamileth y Angel besándose en su boda civil" loading="eager"><span class="cap"><b>Boda civil</b>Yamileth &amp; Angel · El beso</span></button>
+<button type="button" class="item wide boda" data-cat="bodas pareja" data-title="Boda civil · Yamileth &amp; Angel junto al pastel"><img src="fotos/boda-yamileth-angel-pastel.svg" alt="Yamileth y Angel junto a su pastel de boda" loading="lazy"><span class="cap"><b>Boda civil</b>Yamileth &amp; Angel · El pastel</span></button>
+<button type="button" class="item wide boda" data-cat="bodas pareja" data-title="Boda civil · Yamileth &amp; Angel mostrando sus anillos"><img src="fotos/boda-yamileth-angel-anillos.svg" alt="Yamileth y Angel mostrando sus anillos de boda" loading="lazy"><span class="cap"><b>Boda civil</b>Yamileth &amp; Angel · Los anillos</span></button>
+<button type="button" class="item wide boda" data-cat="bodas" data-title="Boda civil · Detalle del pastel y las flores"><img src="fotos/boda-yamileth-angel-detalle.svg" alt="Detalle del pastel de boda con rosas rojas y blancas" loading="lazy"><span class="cap"><b>Boda civil</b>Detalle · Pastel y flores</span></button>
+<button type="button" class="item wide boda" data-cat="bodas pareja" data-title="Boda civil · Yamileth &amp; Angel con su hijo"><img src="fotos/boda-yamileth-angel-familia.svg" alt="Yamileth y Angel sonriendo con su hijo en su boda civil" loading="lazy"><span class="cap"><b>Boda civil</b>Yamileth &amp; Angel · En familia</span></button>
 <button type="button" class="item wide" data-cat="xv" data-title="XV años · Exterior en la estación de Catorce"><img src="fotos/xv-estacion-rosa.svg" alt="XV años en la estación de Catorce, con el tren y la Willys" fetchpriority="high"><span class="cap"><b>XV años</b>Exterior · Estación Catorce</span></button>
 <button type="button" class="item" data-cat="xv" data-title="XV años · Iglesia, vestido verde"><img src="fotos/xv-iglesia-verde-2.svg" alt="XV años en iglesia, vestido verde y corona" loading="eager"><span class="cap"><b>XV años</b>Iglesia</span></button>
 <button type="button" class="item" data-cat="xv" data-title="XV años · Misa, vestido rosa"><img src="fotos/xv-misa-rosa.svg" alt="XV años en misa, vestido rosa" loading="eager"><span class="cap"><b>XV años</b>Misa</span></button>
